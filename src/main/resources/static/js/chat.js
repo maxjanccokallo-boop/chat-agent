@@ -1,13 +1,13 @@
-// chat.js (GUARDADO PERSISTENTE CON LOCALSTORAGE)
+
 let isProcessing = false;
 
-// Nuevo: Funciones para manejar la persistencia del historial de títulos
+
 const CHAT_HISTORY_KEY = 'chatTitlesHistory';
 
 const getRecentConversations = () => {
-    // Intenta obtener la lista del localStorage. Si no existe, devuelve un array vacío.
+
     const history = localStorage.getItem(CHAT_HISTORY_KEY);
-    // Aseguramos que los títulos iniciales solo se carguen la primera vez
+
     const initialTitles = [
         "Resumen de Pruebas de Sistemas",
         "Recomendar Linux...",
@@ -18,21 +18,18 @@ const getRecentConversations = () => {
     if (history) {
         return JSON.parse(history);
     } else {
-        // Inicializar localStorage con los títulos por defecto
+
         localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(initialTitles));
         return initialTitles;
     }
 };
 
 const saveRecentConversations = (conversations) => {
-    // Guarda la lista completa de títulos en localStorage
+
     localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(conversations));
 };
 
 
-// --------------------- INICIALIZACIÓN ---------------------
-
-// ENTER PARA ENVIAR
 $("#message-input").keypress(function (e) {
     if (e.which === 13 && !e.shiftKey) {
         e.preventDefault();
@@ -40,13 +37,13 @@ $("#message-input").keypress(function (e) {
     }
 });
 
-// --------------------- MANEJO DE CHAT ---------------------
+
 
 function sendMessage() {
     const message = $("#message-input").val().trim();
     if (!message) return;
 
-    // BLOQUEAR SI ESTÁ PROCESANDO
+
     if (isProcessing) {
         alert("La IA está respondiendo. Espera un momento...");
         return;
@@ -54,12 +51,12 @@ function sendMessage() {
 
     isProcessing = true;
 
-    // Borrar el mensaje de bienvenida al iniciar la conversación
+
     $("#welcome-screen").remove(); 
 
     appendUser(message);
     $("#message-input").val("");
-    // autoResize debe estar definido en tu HTML o script separado
+
     if (typeof autoResize === 'function') autoResize(document.getElementById('message-input'));
 
     showTyping();
@@ -82,15 +79,13 @@ function sendMessage() {
     });
 }
 
-// --------------------- MANEJO DE HISTORIAL PERSISTENTE ---------------------
 
-// FUNCIÓN CLAVE: Guarda el chat actual y lo limpia
 function clearChat() {
-    // 1. Verificar si hay mensajes para guardar
+
     const allUserBubbles = $("#messages").children('.message-container-user');
     
     if (allUserBubbles.length > 0 && !isProcessing) {
-        // Obtener el primer mensaje del usuario para usarlo como título
+
         const firstMessage = allUserBubbles.first().find('.bubble-user').text().trim();
         
         if (firstMessage) {
@@ -98,13 +93,12 @@ function clearChat() {
             if (title.length > 30) {
                 title = title.substring(0, 30) + "...";
             }
-            
-            // 2. GUARDADO REAL: Añadir al historial y guardar en localStorage
+
             const conversations = getRecentConversations();
-            conversations.unshift(title); // Añadir al inicio
-            saveRecentConversations(conversations); // Guardar
+            conversations.unshift(title); 
+            saveRecentConversations(conversations); 
             
-            // 3. Renderizar el historial actualizado en el sidebar
+
             renderSidebarHistory();
             
             console.log(`Conversación Guardada: ${title}`);

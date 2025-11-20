@@ -47,11 +47,11 @@ public class ChatService {
                 new HttpEntity<>(requestBody, headers);
 
         try {
-            // 📌 Gemini responde un Map<String, Object>
+
             Map<String, Object> response =
                     rest.postForObject(url, requestEntity, Map.class);
 
-            // 📌 EXTRAEMOS candidates[0].content.parts[0].text
+
             List<Map<String, Object>> candidates =
                     (List<Map<String, Object>>) response.get("candidates");
 
