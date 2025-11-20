@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  chat-app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./chat.db:/app/chat.db   # montar tu chat.db en /app/chat.db

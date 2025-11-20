@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "gemini.api.key",
+      "type": "java.lang.String",
+      "description": "API Key de Google Gemini"
+    },
+    {
+      "name": "gemini.model",
+      "type": "java.lang.String",
+      "description": "Modelo Gemini a utilizar (ej: gemini-2.0-flash)"
+    }
+  ]
+}
